@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>স্মার্ট বাংলা ওয়েব ফর্ম</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #eef4ff 0%, #f8fafc 50%, #ecfdf5 100%);
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --accent: #2563eb;
+      --danger: #dc2626;
+      --success: #15803d;
+      --soft-bg: #f1f5f9;
+      --radius: 12px;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      border-top: 5px solid var(--primary);
+    }
+
+    .header h1 {
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .header p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 160px;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .header h1 {
+        font-size: 1.32rem;
+      }
+      .card {
+        padding: 18px 15px;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .req {
+      color: var(--danger);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      background: #ffffff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    input.invalid,
+    select.invalid,
+    textarea.invalid {
+      border-color: var(--danger);
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.84rem;
+      margin-top: 4px;
+      min-height: 18px;
+      display: block;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 14px 0 6px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .checkbox-group label {
+      margin-bottom: 0;
+      font-weight: 500;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--soft-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .alert {
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-success {
+      background: #dcfce7;
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 0.88rem;
+    }
+
+    .submission-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sub-item {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .sub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: #dbeafe;
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .sub-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .sub-details p {
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .del-btn {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>স্মার্ট বাংলা ওয়েব ফর্ম</h1>
+      <p>নিচের তথ্যগুলো নির্ভুলভাবে পূরণ করুন। সাবমিট করলে তথ্য যাচাই হয়ে ব্রাউজারে সংরক্ষিত হবে।</p>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabFormBtn" onclick="switchTab('form')">
+        ফর্ম পূরণ করুন
+      </button>
+      <button type="button" class="tab-btn" id="tabDataBtn" onclick="switchTab('data')">
+        জমাকৃত তথ্য (<span id="countBadge">0</span>)
+      </button>
+    </div>
+
+    <!-- Form Section -->
+    <div class="card" id="formSection">
+      <div class="alert alert-success" id="successAlert">
+        ধন্যবাদ! আপনার ফর্মটি সফলভাবে সাবমিট ও সংরক্ষণ করা হয়েছে।
+      </div>
+
+      <form id="smartForm" novalidate>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="fullName">পূর্ণ নাম <span class="req">*</span></label>
+            <input type="text" id="fullName" name="fullName" placeholder="যেমন: রায়হান আহমেদ" />
+            <span class="error-msg" id="fullNameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">মোবাইল নম্বর (১১ ডিজিট) <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="01XXXXXXXXX" maxlength="11" />
+            <span class="error-msg" id="phoneError"></span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="email">ইমেইল ঠিকানা <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="example@mail.com" />
+            <span class="error-msg" id="emailError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="category">ফর্মের ধরন / বিষয় <span class="req">*</span></label>
+            <select id="category" name="category">
+              <option value="">-- একটি ধরন নির্বাচন করুন --</option>
+              <option value="যোগাযোগ">যোগাযোগ</option>
+              <option value="রেজিস্ট্রেশন">রেজিস্ট্রেশন</option>
+              <option value="অর্ডার">অর্ডার</option>
+              <option value="আবেদন">আবেদন</option>
+              <option value="মতামত বা সার্ভে">মতামত বা সার্ভে</option>
+            </select>
+            <span class="error-msg" id="categoryError"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="address">ঠিকানা</label>
+          <input type="text" id="address" name="address" placeholder="গ্রাম/মহল্লা, থানা, জেলা" />
+          <span class="error-msg" id="addressError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="message">বিস্তারিত বার্তা / তথ্য <span class="req">*</span></label>
+          <textarea id="message" name="message" placeholder="আপনার প্রয়োজন বা বার্তা এখানে লিখুন..."></textarea>
+          <span class="error-msg" id="messageError"></span>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="agree" name="agree" />
+          <label for="agree">আমি নিশ্চিত করছি যে প্রদত্ত তথ্য সঠিক এবং ফর্মটি সাবমিট করতে সম্মত। <span class="req">*</span></label>
+        </div>
+        <span class="error-msg" id="agreeError"></span>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">ফর্ম সাবমিট করুন</button>
+          <button type="reset" class="btn btn-secondary" onclick="clearAllErrors()">রিসেট</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Submissions Section -->
+    <div class="card hidden" id="dataSection">
+      <div class="toolbar">
+        <div class="search-box">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="নাম, ফোন, ইমেইল বা বিষয় দিয়ে খুঁজুন..."
+            oninput="renderSubmissions()"
+          />
+        </div>
+        <div class="action-group">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportCSV()">CSV ডাউনলোড</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportJSON()">JSON ডাউনলোড</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="clearAllSubmissions()">সব মুছুন</button>
+        </div>
+      </div>
+
+      <div class="submission-list" id="submissionList"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "smart_bangla_form_submissions_v1";
+
+    const form = document.getElementById("smartForm");
+    const fields = {
+      fullName: document.getElementById("fullName"),
+      phone: document.getElementById("phone"),
+      email: document.getElementById("email"),
+      category: document.getElementById("category"),
+      address: document.getElementById("address"),
+      message: document.getElementById("message"),
+      agree: document.getElementById("agree")
+    };
+
+    function getSubmissions() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveSubmissions(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      updateCountBadge();
+    }
+
+    function updateCountBadge() {
+      document.getElementById("countBadge").textContent = getSubmissions().length;
+    }
+
+    function setError(fieldKey, msg) {
+      const input = fields[fieldKey];
+      const errEl = document.getElementById(fieldKey + "Error");
+      if (errEl) errEl.textContent = msg;
+      if (input && fieldKey !== "agree") {
+        if (msg) input.classList.add("invalid");
+        else input.classList.remove("invalid");
+      }
+      return !msg;
+    }
+
+    function clearAllErrors() {
+      Object.keys(fields).forEach((key) => setError(key, ""));
+    }
+
+    function validateField(key) {
+      const val = key === "agree" ? fields[key].checked : fields[key].value.trim();
+
+      if (key === "fullName") {
+        if (!val) return setError(key, "আপনার পূর্ণ নাম লিখুন।");
+        if (val.length < 2) return setError(key, "নাম অন্তত ২ অক্ষরের হতে হবে।");
+        return setError(key, "");
+      }
+
+      if (key === "phone") {
+        const cleanPhone = val.replace(/\s+/g, "");
+        if (!cleanPhone) return setError(key, "মোবাইল নম্বর লিখুন।");
+        if (!/^01[3-9]\d{8}$/.test(cleanPhone)) {
+          return setError(key, "সঠিক ১১ ডিজিটের বাংলাদেশি নম্বর লিখুন (যেমন: 017XXXXXXXX)।");
+        }
+        return setError(key, "");
+      }
+
+      if (key === "email") {
+        if (!val) return setError(key, "ইমেইল ঠিকানা লিখুন।");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          return setError(key, "সঠিক ইমেইল ঠিকানা লিখুন।");
+        }
+        return setError(key, "");
+      }
+
+      if (key === "category") {
+        if (!val) return setError(key, "একটি বিষয় বা ধরন নির্বাচন করুন।");
+        return setError(key, "");
+      }
+
+      if (key === "message") {
+        if (!val) return setError(key, "আপনার বার্তা বা প্রয়োজনীয় তথ্য লিখুন।");
+        if (val.length < 5) return setError(key, "বার্তা অন্তত ৫ অক্ষরের হতে হবে।");
+        return setError(key, "");
+      }
+
+      if (key === "agree") {
+        if (!val) return setError(key, "সাবমিট করার আগে সম্মতি বক্সে টিক দিন।");
+        return setError(key, "");
+      }
+
+      return true;
+    }
+
+    Object.keys(fields).forEach((key) => {
+      const evt = fields[key].tagName === "SELECT" || key === "agree" ? "change" : "input";
+      fields[key].addEventListener(evt, () => validateField(key));
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const keysToCheck = ["fullName", "phone", "email", "category", "message", "agree"];
+      const allValid = keysToCheck.map(validateField).every(Boolean);
+
+      if (!allValid) {
+        const firstInvalid = keysToCheck.find((k) => {
+          if (k === "agree") return !fields[k].checked;
+          return document.getElementById(k + "Error").textContent !== "";
+        });
+        if (firstInvalid && fields[firstInvalid]) {
+          fields[firstInvalid].scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return;
+      }
+
+      const newEntry = {
+        id: Date.now().toString(),
+        fullName: fields.fullName.value.trim(),
+        phone: fields.phone.value.trim(),
+        email: fields.email.value.trim(),
+        category: fields.category.value,
+        address: fields.address.value.trim() || "উল্লেখ করা হয়নি",
+        message: fields.message.value.trim(),
+        submittedAt: new Date().toLocaleString("bn-BD", {
+          dateStyle: "medium",
+          timeStyle: "short"
+        })
+      };
+
+      const current = getSubmissions();
+      current.unshift(newEntry);
+      saveSubmissions(current);
+
+      form.reset();
+      clearAllErrors();
+
+      const alertBox = document.getElementById("successAlert");
+      alertBox.classList.add("show");
+      alertBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      renderSubmissions();
+    });
+
+    function switchTab(tab) {
+      const formSec = document.getElementById("formSection");
+      const dataSec = document.getElementById("dataSection");
+      const tabFormBtn = document.getElementById("tabFormBtn");
+      const tabDataBtn = document.getElementById("tabDataBtn");
+
+      if (tab === "form") {
+        formSec.classList.remove("hidden");
+        dataSec.classList.add("hidden");
+        tabFormBtn.classList.add("active");
+        tabDataBtn.classList.remove("active");
+      } else {
+        formSec.classList.add("hidden");
+        dataSec.classList.remove("hidden");
+        tabFormBtn.classList.remove("active");
+        tabDataBtn.classList.add("active");
+        renderSubmissions();
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderSubmissions() {
+      const listEl = document.getElementById("submissionList");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const submissions = getSubmissions();
+
+      const filtered = submissions.filter((item) => {
+        if (!query) return true;
+        return (
+          item.fullName.toLowerCase().includes(query) ||
+          item.phone.toLowerCase().includes(query) ||
+          item.email.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query) ||
+          item.message.toLowerCase().includes(query)
+        );
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">কোনো জমাকৃত তথ্য পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map(
+          (item) => `
+          <div class="sub-item">
+            <div class="sub-top">
+              <div>
+                <strong>${escapeHTML(item.fullName)}</strong>
+                <span class="badge">${escapeHTML(item.category)}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="sub-meta">${escapeHTML(item.submittedAt)}</span>
+                <button type="button" class="del-btn" onclick="deleteSubmission('${item.id}')">মুছুন</button>
+              </div>
+            </div>
+            <div class="sub-details">
+              <p><strong>ফোন:</strong> ${escapeHTML(item.phone)} | <strong>ইমেইল:</strong> ${escapeHTML(item.email)}</p>
+              <p><strong>ঠিকানা:</strong> ${escapeHTML(item.address)}</p>
+              <p><strong>বার্তা:</strong> ${escapeHTML(item.message)}</p>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function deleteSubmission(id) {
+      const updated = getSubmissions().filter((item) => item.id !== id);
+      saveSubmissions(updated);
+      renderSubmissions();
+    }
+
+    function clearAllSubmissions() {
+      const data = getSubmissions();
+      if (data.length === 0) return;
+      if (confirm("আপনি কি সব জমাকৃত তথ্য মুছে ফেলতে চান?")) {
+        saveSubmissions([]);
+        renderSubmissions();
+      }
+    }
+
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob(["\uFEFF" + content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportJSON() {
+      const data = getSubmissions();
+      if (data.length === 0) {
+        alert("ডাউনলোড করার মতো কোনো তথ্য নেই।");
+        return;
+      }
+      downloadFile(JSON.stringify(data, null, 2), "form-submissions.json", "application/json;charset=utf-8;");
+    }
+
+    function exportCSV() {
+      const data = getSubmissions();
+      if (data.length === 0) {
+        alert("ডাউনলোড করার মতো কোনো তথ্য নেই।");
+        return;
+      }
+      const headers = ["নাম", "ফোন", "ইমেইল", "ধরন", "ঠিকানা", "বার্তা", "সময়"];
+      const rows = data.map((item) =>
+        [
+          item.fullName,
+          item.phone,
+          item.email,
+          item.category,
+          item.address,
+          item.message,
+          item.submittedAt
+        ]
+          .map((cell) => `"${String(cell).replace(/"/g, '""')}"`)
+          .join(",")
+      );
+      const csvContent = [headers.join(","), ...rows].join("\n");
+      downloadFile(csvContent, "form-submissions.csv", "text/csv;charset=utf-8;");
+    }
+
+    updateCountBadge();
+  </script>
+</body>
+</html>
